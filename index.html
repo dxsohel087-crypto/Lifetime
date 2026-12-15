@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1d">
+<meta name="description" content="Discover your life in numbers with LIFETIME — a free, private age and life-time calculator.">
+<title>LIFETIME — Your Life. Your Time. Your Story.</title>
+<style>
+:root{color-scheme:dark;--bg:#080c1b;--panel:#11182d;--panel2:#151e38;--line:rgba(177,190,255,.13);--text:#f4f6ff;--muted:#9da8c6;--purple:#9b7bff;--cyan:#55e1e6;--pink:#ed8bdb;--shadow:0 24px 80px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 5%,rgba(112,78,220,.22),transparent 34%),radial-gradient(ellipse at 92% 28%,rgba(35,177,190,.13),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button,input{font:inherit}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.16em;font-size:19px}.brand-mark{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#091020;font-size:19px;box-shadow:0 5px 24px #9277ff55}.top-actions{display:flex;align-items:center;gap:12px}.lang{border:1px solid var(--line);background:#141a30;color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:700}.hero{text-align:center;padding:66px 0 38px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid #9b7bff45;border-radius:999px;color:#c5b7ff;background:#9b7bff12;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.055em;margin:22px 0 16px;font-weight:900}.gradient{background:linear-gradient(100deg,#b69cff 10%,#6ce4e7 90%);-webkit-background-clip:text;background-clip:text;color:transparent}.subtitle{max-width:590px;margin:0 auto;color:var(--muted);font-size:17px}.main-card{max-width:760px;margin:0 auto;background:linear-gradient(145deg,rgba(24,32,59,.96),rgba(14,20,39,.97));border:1px solid var(--line);border-radius:26px;padding:clamp(22px,5vw,38px);box-shadow:var(--shadow);position:relative;overflow:hidden}.main-card:before{content:"";position:absolute;inset:0 20% auto;height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent)}.card-heading{font-size:21px;font-weight:800;margin:0 0 6px}.card-copy{color:var(--muted);font-size:14px;margin:0 0 23px}.field-label{display:block;font-size:13px;font-weight:750;color:#dce1f7;margin-bottom:9px}.date-input{width:100%;border:1px solid #64709a55;background:#0b1124;color:var(--text);border-radius:14px;padding:16px 17px;outline:none;min-height:56px}.date-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b7bff20}input::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer}.primary{width:100%;margin-top:16px;border:0;border-radius:14px;padding:16px 20px;background:linear-gradient(100deg,#9a79ff,#55dce4);color:#091020;font-weight:900;cursor:pointer;box-shadow:0 10px 28px #8e75ff35;transition:transform .2s,filter .2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.error{min-height:22px;color:#ff9eae;font-size:13px;margin:8px 0 0}.results{display:none;margin-top:25px}.results.show{display:block;animation:rise .45s ease}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.result-top h2{font-size:19px;margin:0}.share{border:1px solid #7c8ab355;background:#ffffff08;color:var(--text);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:750;cursor:pointer}.age-box{background:linear-gradient(110deg,#9b7bff20,#55dce414);border:1px solid #9b7bff44;border-radius:18px;padding:22px;margin-bottom:14px}.age-number{font-size:clamp(27px,5vw,42px);font-weight:900;letter-spacing:-.04em}.age-number span{color:var(--cyan)}.age-caption{font-size:12px;color:var(--muted);margin-top:4px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:#ffffff05;min-width:0}.stat-icon{font-size:18px}.stat-value{font-size:clamp(19px,3.5vw,27px);font-weight:850;margin-top:8px;overflow-wrap:anywhere}.stat-label{font-size:12px;color:var(--muted);margin-top:3px}.birthday{margin-top:12px;border:1px solid #55dce433;background:#55dce40b;padding:17px;border-radius:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}.birthday strong{display:block}.birthday small{color:var(--muted)}.countdown{text-align:right;color:var(--cyan);font-weight:850;white-space:nowrap}.features{padding:70px 0 64px}.section-title{text-align:center;font-size:29px;letter-spacing:-.03em;margin:0 0 10px}.section-copy{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:560px;font-size:14px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:#11182b99;border:1px solid var(--line);border-radius:18px;padding:20px}.feature .ico{font-size:23px}.feature h3{font-size:15px;margin:12px 0 5px}.feature p{font-size:13px;color:var(--muted);margin:0}.privacy{margin:0 auto 55px;max-width:760px;padding:18px 20px;border:1px solid #55dce42b;background:#55dce408;border-radius:16px;display:flex;gap:13px;align-items:flex-start}.privacy b{display:block;font-size:14px}.privacy p{font-size:12px;color:var(--muted);margin:3px 0 0}.footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer a{color:#b9a8ff;text-decoration:none}.footer a:hover{text-decoration:underline}.hidden{display:none!important}
+@media(max-width:650px){.topbar{height:66px}.hero{padding:48px 0 29px}.subtitle{font-size:15px}.feature-grid{grid-template-columns:1fr}.features{padding:52px 0}.birthday{align-items:flex-start;flex-direction:column}.countdown{text-align:left}.footer{justify-content:center;text-align:center}.stats{gap:9px}.stat{padding:14px}.main-card{border-radius:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <div class="brand"><span class="brand-mark">✦</span><span>LIFETIME</span></div>
+  <div class="top-actions"><button class="lang" id="langBtn" type="button" aria-label="Switch language">বাংলা</button></div>
+</header>
+<main>
+<section class="wrap hero">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">YOUR PERSONAL LIFE CALCULATOR</span></div>
+  <h1><span data-i18n="headline1">Your Life.</span><br><span class="gradient" data-i18n="headline2">Your Time. Your Story.</span></h1>
+  <p class="subtitle" data-i18n="subtitle">Every day is part of your story. Enter your date of birth and discover your life in numbers.</p>
+</section>
+<section class="wrap">
+  <div class="main-card">
+    <h2 class="card-heading" data-i18n="cardTitle">Discover your lifetime</h2>
+    <p class="card-copy" data-i18n="cardCopy">Your birth date stays on this device. Nothing is uploaded.</p>
+    <form id="ageForm" novalidate>
+      <label class="field-label" for="dob" data-i18n="dobLabel">Your date of birth</label>
+      <input class="date-input" type="date" id="dob" name="dob" required autocomplete="bday">
+      <button class="primary" type="submit" data-i18n="calculate">Calculate my lifetime <span aria-hidden="true">→</span></button>
+      <p class="error" id="error" role="alert" aria-live="polite"></p>
+    </form>
+    <section class="results" id="results" aria-live="polite">
+      <div class="result-top"><h2 data-i18n="resultTitle">Your life in numbers</h2><button class="share" id="shareBtn" type="button">↗ <span data-i18n="share">Share result</span></button></div>
+      <div class="age-box">
+        <div class="age-number" id="ageMain">—</div>
+        <div class="age-caption" data-i18n="ageCaption">Your age today</div>
+      </div>
+      <div class="stats">
+        <article class="stat"><div class="stat-icon">☀️</div><div class="stat-value" id="days">—</div><div class="stat-label" data-i18n="daysLived">Days lived</div></article>
+        <article class="stat"><div class="stat-icon">⌛</div><div class="stat-value" id="hours">—</div><div class="stat-label" data-i18n="hoursLived">Approx. hours lived</div></article>
+        <article class="stat"><div class="stat-icon">📅</div><div class="stat-value" id="weekday">—</div><div class="stat-label" data-i18n="bornOn">You were born on</div></article>
+        <article class="stat"><div class="stat-icon">♈</div><div class="stat-value" id="zodiac">—</div><div class="stat-label" data-i18n="zodiac">Zodiac sign</div></article>
+      </div>
+      <div class="birthday"><div><strong data-i18n="nextBirthday">Your next birthday</strong><small id="birthdayDate">—</small></div><div class="countdown" id="countdown">—</div></div>
+    </section>
+  </div>
+</section>
+<section class="wrap features">
+  <h2 class="section-title" data-i18n="featuresTitle">A little perspective on your life</h2>
+  <p class="section-copy" data-i18n="featuresCopy">Simple details that help you see time from a different point of view.</p>
+  <div class="feature-grid">
+    <article class="feature"><div class="ico">🧮</div><h3 data-i18n="f1Title">Your age, precisely</h3><p data-i18n="f1Text">See your age in years, months and days — calculated from your birth date.</p></article>
+    <article class="feature"><div class="ico">🌎</div><h3 data-i18n="f2Title">Time lived</h3><p data-i18n="f2Text">Explore the number of days and estimated hours you have lived.</p></article>
+    <article class="feature"><div class="ico">🎂</div><h3 data-i18n="f3Title">Birthday countdown</h3><p data-i18n="f3Text">Find out when your next birthday arrives and how many days remain.</p></article>
+  </div>
+</section>
+<aside class="wrap privacy"><div>🔒</div><div><b data-i18n="privacyTitle">Private by design</b><p data-i18n="privacyText">Your date of birth is processed locally in your browser. LIFETIME does not send or save it on a server.</p></div></aside>
+</main>
+<footer class="wrap footer"><span>© <span id="year"></span> LIFETIME. <span data-i18n="rights">Made to make every day count.</span></span><span><a href="privacy.html" data-i18n="privacyLink">Privacy</a> · <a href="mailto:hello@lifetime.example" data-i18n="contact">Contact</a></span></footer>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let language="en",lastShareText="";
+const translations={
+en:{eyebrow:"YOUR PERSONAL LIFE CALCULATOR",headline1:"Your Life.",headline2:"Your Time. Your Story.",subtitle:"Every day is part of your story. Enter your date of birth and discover your life in numbers.",cardTitle:"Discover your lifetime",cardCopy:"Your birth date stays on this device. Nothing is uploaded.",dobLabel:"Your date of birth",calculate:"Calculate my lifetime →",resultTitle:"Your life in numbers",share:"Share result",ageCaption:"Your age today",daysLived:"Days lived",hoursLived:"Approx. hours lived",bornOn:"You were born on",zodiac:"Zodiac sign",nextBirthday:"Your next birthday",featuresTitle:"A little perspective on your life",featuresCopy:"Simple details that help you see time from a different point of view.",f1Title:"Your age, precisely",f1Text:"See your age in years, months and days — calculated from your birth date.",f2Title:"Time lived",f2Text:"Explore the number of days and estimated hours you have lived.",f3Title:"Birthday countdown",f3Text:"Find out when your next birthday arrives and how many days remain.",privacyTitle:"Private by design",privacyText:"Your date of birth is processed locally in your browser. LIFETIME does not send or save it on a server.",rights:"Made to make every day count.",privacyLink:"Privacy",contact:"Contact",invalid:"Please choose your date of birth.",future:"Your date of birth cannot be in the future.",daysLeft:n=>n===0?"Happy birthday!":n+" days to go",shareText:(age,days,date)=>"My life in numbers on LIFETIME\nAge: "+age+"\nDays lived: "+days+"\nNext birthday: "+date+"\nDiscover yours!" ,shareFail:"Sharing is not available on this device. You can copy your result."},
+bn:{eyebrow:"আপনার ব্যক্তিগত বয়স ক্যালকুলেটর",headline1:"আপনার জীবন।",headline2:"আপনার সময়। আপনার গল্প।",subtitle:"প্রতিটি দিন আপনার জীবনের গল্পের অংশ। জন্মতারিখ দিয়ে জীবনের হিসাবগুলো জেনে নিন।",cardTitle:"আপনার জীবনের হিসাব জানুন",cardCopy:"আপনার জন্মতারিখ এই ডিভাইসেই হিসাব করা হয়। কোথাও পাঠানো হয় না।",dobLabel:"আপনার জন্মতারিখ",calculate:"আমার হিসাব দেখুন →",resultTitle:"সংখ্যায় আপনার জীবন",share:"শেয়ার করুন",ageCaption:"আজ আপনার বয়স",daysLived:"মোট বেঁচে থাকা দিন",hoursLived:"আনুমানিক বেঁচে থাকা ঘণ্টা",bornOn:"আপনার জন্মবার",zodiac:"রাশিচক্র",nextBirthday:"আপনার পরবর্তী জন্মদিন",featuresTitle:"জীবনকে দেখুন একটু অন্যভাবে",featuresCopy:"সময় সম্পর্কে নতুনভাবে ভাবতে সাহায্য করবে কিছু সহজ হিসাব।",f1Title:"নিখুঁত বয়স",f1Text:"জন্মতারিখ অনুযায়ী বছর, মাস ও দিনে আপনার বয়স জানুন।",f2Title:"কতটা সময় পার হয়েছে",f2Text:"এ পর্যন্ত বেঁচে থাকা দিন ও আনুমানিক ঘণ্টার হিসাব দেখুন।",f3Title:"জন্মদিনের কাউন্টডাউন",f3Text:"পরবর্তী জন্মদিন কবে এবং আর কত দিন বাকি জানুন।",privacyTitle:"আপনার তথ্য আপনার কাছেই",privacyText:"জন্মতারিখ শুধু আপনার ব্রাউজারেই হিসাব করা হয়। LIFETIME এটি সার্ভারে পাঠায় বা সংরক্ষণ করে না।",rights:"প্রতিটি দিনকে মূল্যবান করে তুলুন।",privacyLink:"গোপনীয়তা",contact:"যোগাযোগ",invalid:"অনুগ্রহ করে জন্মতারিখ নির্বাচন করুন।",future:"জন্মতারিখ ভবিষ্যতের হতে পারে না।",daysLeft:n=>n===0?"শুভ জন্মদিন!":n+" দিন বাকি",shareText:(age,days,date)=>"LIFETIME-এ আমার জীবনের হিসাব\nবয়স: "+age+"\nবেঁচে থাকা দিন: "+days+"\nপরবর্তী জন্মদিন: "+date+"\nআপনার হিসাবও দেখুন!",shareFail:"এই ডিভাইসে শেয়ার করা যাচ্ছে না। ফলাফল কপি করতে পারেন।"}
+};
+const monthNames={en:["January","February","March","April","May","June","July","August","September","October","November","December"],bn:["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"]};
+const weekdays={en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],bn:["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"]};
+const fmt=n=>new Intl.NumberFormat(language==="bn"?"bn-BD":"en-US").format(n);
+function utc(y,m,d){return new Date(Date.UTC(y,m,d))}
+function parseDate(s){const p=s.split("-").map(Number);return utc(p[0],p[1]-1,p[2])}
+function diffParts(b,t){let y=t.getUTCFullYear()-b.getUTCFullYear(),m=t.getUTCMonth()-b.getUTCMonth(),d=t.getUTCDate()-b.getUTCDate();if(d<0){m--;d+=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),0)).getUTCDate()}if(m<0){y--;m+=12}return {y,m,d}}
+function formatDate(d){return language==="bn"?fmt(d.getUTCDate())+" "+monthNames.bn[d.getUTCMonth()]+" "+fmt(d.getUTCFullYear()):monthNames.en[d.getUTCMonth()]+" "+d.getUTCDate()+", "+d.getUTCFullYear()}
+function zodiac(m,d){const signs=[["Capricorn","মকর"],["Aquarius","কুম্ভ"],["Pisces","মীন"],["Aries","মেষ"],["Taurus","বৃষ"],["Gemini","মিথুন"],["Cancer","কর্কট"],["Leo","সিংহ"],["Virgo","কন্যা"],["Libra","তুলা"],["Scorpio","বৃশ্চিক"],["Sagittarius","ধনু"],["Capricorn","মকর"]];const limits=[20,19,20,20,21,21,23,23,23,23,22,22];const idx=d<limits[m-1]?m-1:m;return signs[idx][language==="bn"?1:0]}
+function calculate(b,t){const parts=diffParts(b,t),days=Math.floor((t-b)/86400000),hours=days*24;let next=utc(t.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate());if(next<t)next=utc(t.getUTCFullYear()+1,b.getUTCMonth(),b.getUTCDate());const remain=Math.round((next-t)/86400000);return {parts,days,hours,next,remain}}
+function show(){
+ const raw=$("dob").value,err=$("error");err.textContent="";$("results").classList.remove("show");
+ if(!raw){err.textContent=translations[language].invalid;return}
+ const b=parseDate(raw),now=new Date(),today=utc(now.getFullYear(),now.getMonth(),now.getDate());
+ if(b>today){err.textContent=translations[language].future;return}
+ const r=calculate(b,today),age=fmt(r.parts.y)+" "+(language==="bn"?"বছর":"years")+", "+fmt(r.parts.m)+" "+(language==="bn"?"মাস":"months")+", "+fmt(r.parts.d)+" "+(language==="bn"?"দিন":"days");
+ $("ageMain").innerHTML='<span>'+fmt(r.parts.y)+'</span> '+(language==="bn"?"বছর":"years")+' · <span>'+fmt(r.parts.m)+'</span> '+(language==="bn"?"মাস":"months")+' · <span>'+fmt(r.parts.d)+'</span> '+(language==="bn"?"দিন":"days");
+ $("days").textContent=fmt(r.days);$("hours").textContent=fmt(r.hours);
+ $("weekday").textContent=weekdays[language][b.getUTCDay()];$("zodiac").textContent=zodiac(b.getUTCMonth()+1,b.getUTCDate());
+ $("birthdayDate").textContent=formatDate(r.next);$("countdown").textContent=translations[language].daysLeft(r.remain);
+ lastShareText=translations[language].shareText(age,fmt(r.days),formatDate(r.next));
+ $("results").classList.add("show");$("results").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function setLanguage(lang){language=lang;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const v=translations[lang][el.dataset.i18n];if(typeof v==="string")el.textContent=v});$("langBtn").textContent=lang==="en"?"বাংলা":"English";if($("results").classList.contains("show"))show()}
+$("ageForm").addEventListener("submit",e=>{e.preventDefault();show()});
+$("langBtn").addEventListener("click",()=>setLanguage(language==="en"?"bn":"en"));
+$("shareBtn").addEventListener("click",async()=>{if(!lastShareText)return;try{if(navigator.share)await navigator.share({title:"LIFETIME — My life in numbers",text:lastShareText});else if(navigator.clipboard){await navigator.clipboard.writeText(lastShareText);$("shareBtn").querySelector("span").textContent=language==="bn"?"কপি হয়েছে":"Copied!"}}catch(e){}});
+const today=new Date();$("dob").max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");$("year").textContent=today.getFullYear();
+})();
+</script>
+</body>
+</html>
