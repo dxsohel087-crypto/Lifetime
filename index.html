@@ -164,8 +164,9 @@ function renderFun(b){
  const enSigns=["Capricorn","Aquarius","Pisces","Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius"];
  const now=new Date(),today=utc(now.getFullYear(),now.getMonth(),now.getDate()),years=diffParts(b,today).y;
  const ai=years<13?0:years<20?1:years<30?2:years<45?3:years<60?4:5;
- const opener=dateOpeners[(dayOfYear*7+date)%dateOpeners.length];
- const ending=dateEndings[(dayOfYear*13+month*3)%dateEndings.length];
+ const dateIndex=dayOfYear-1;
+ const opener=dateOpeners[dateIndex%dateOpeners.length];
+ const ending=dateEndings[Math.floor(dateIndex/dateOpeners.length)];
  $("weekdayFun").textContent=weekdayHoroscope[lang][day];
  $("zodiacFun").textContent=(lang==="bn"?bnSigns[zi]:enSigns[zi])+": "+zodiacJokes[lang][zi];
  $("birthdayFun").textContent=opener+ending;
