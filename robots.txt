@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lifetime.dxsohel087.workers.dev/sitemap.xml
