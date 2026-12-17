@@ -258,7 +258,8 @@ $("shareBtn").addEventListener("click",async()=>{
  }catch(e){label.textContent=original;}
 });
 
-try{const saved=localStorage.getItem("lifetime-language");if(saved==="bn"||saved==="en")setLanguage(saved)}catch(e){}\nconst today=new Date();$("dob").max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");$("year").textContent=today.getFullYear();
+try{const saved=localStorage.getItem("lifetime-language");if(saved==="bn"||saved==="en")setLanguage(saved)}catch(e){}
+const today=new Date();$("dob").max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");$("year").textContent=today.getFullYear();
 })();
 </script>
 </body>
