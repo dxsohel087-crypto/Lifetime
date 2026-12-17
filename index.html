@@ -49,11 +49,24 @@ button,input{font:inherit}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
 
 .menu-wrap{position:relative}.menu-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#141a30;color:var(--text);font-size:24px;cursor:pointer;line-height:1}.menu-pop{display:none;position:absolute;right:0;top:56px;z-index:20;width:min(330px,calc(100vw - 36px));padding:13px;border:1px solid #9b7bff55;border-radius:22px;background:linear-gradient(145deg,#171d3aee,#101b30f5);box-shadow:0 22px 65px #0009;backdrop-filter:blur(18px);grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-pop.open{display:grid;animation:menuPopIn .28s cubic-bezier(.2,.8,.2,1) both}.menu-pop a{display:flex;align-items:center;justify-content:center;min-height:54px;text-align:center;color:var(--text);text-decoration:none;padding:10px 12px;border:1px solid #a48aff45;border-radius:18px;background:linear-gradient(135deg,#9b7bff20,#55e1e610);font-size:12px;font-weight:800;transition:transform .22s,box-shadow .22s,border-color .22s;animation:bubbleFloat 4s ease-in-out infinite}.menu-pop a:nth-child(2n){animation-delay:-1.4s}.menu-pop a:nth-child(3n){animation-delay:-2.3s}.menu-pop a:hover{transform:translateY(-5px) scale(1.035);border-color:#55e1e6;box-shadow:0 9px 25px #55e1e622;background:linear-gradient(135deg,#9b7bff35,#55e1e625)}@keyframes menuPopIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes bubbleFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}.founder{padding:8px 0 68px}.founder-card{max-width:760px;margin:auto;display:flex;align-items:center;gap:24px;padding:clamp(20px,4vw,30px);border:1px solid #9b7bff3b;border-radius:24px;background:linear-gradient(125deg,#191c39,#101a2c 70%,#10272e);box-shadow:var(--shadow)}.founder-photo{width:116px;height:116px;flex:0 0 116px;border-radius:50%;object-fit:cover;border:3px solid #a991ff;box-shadow:0 0 0 7px #9b7bff19,0 12px 35px #0008;background:#202a46}.founder-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:850}.founder-name{font-size:clamp(21px,4vw,28px);font-weight:900;margin:5px 0 2px}.founder-role{font-size:13px;color:var(--muted);margin:0 0 14px}.founder-link{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #9b7bff66;border-radius:999px;color:#d7ccff;text-decoration:none;font-size:12px;font-weight:800}.founder-link:hover{background:#9b7bff18}
 @media(max-width:560px){.founder-card{flex-direction:column;text-align:center}.founder-photo{width:104px;height:104px;flex-basis:104px}}
+
+/* LIFETIME app-style bottom navigation: additive enhancement */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+#top{scroll-margin-top:18px}
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.app-bottom-nav{position:fixed;z-index:1000;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(10,15,32,.94);border:1px solid rgba(255,255,255,.10);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.app-bottom-nav a,.app-bottom-nav button{min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:13px;background:transparent;color:#aeb8d2;text-decoration:none;font:600 11px/1.1 system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
+.app-bottom-nav a:active,.app-bottom-nav button:active{background:rgba(255,255,255,.08);transform:scale(.97)}
+.app-bottom-nav a[aria-current="page"]{color:#fff;background:linear-gradient(135deg,rgba(110,125,255,.25),rgba(53,211,190,.13))}
+@media(min-width:760px){.app-bottom-nav{bottom:16px;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:8px 12px;}.app-bottom-nav a,.app-bottom-nav button{min-height:48px}body{padding-bottom:110px}}
+@media(prefers-reduced-motion:no-preference){.app-bottom-nav{animation:nav-rise .35s ease-out}@keyframes nav-rise{from{transform:translate(-50%,18px);opacity:0}to{transform:translate(-50%,0);opacity:1}}}
+
 </style>
 <meta name="google-site-verification" content="T52QO_ayeH7gafuxWiUa3iv5Q5Tq_i2iHEQAZjH4aZY">
 </head>
 <body>
-<header class="wrap topbar">
+<header class="wrap topbar" id="top">
   <div class="brand"><span class="brand-mark" aria-label="LIFETIME clock infinity logo"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" role="img"><circle cx="24" cy="24" r="19" stroke="#10152b" stroke-width="2.8"/><path d="M24 11v13l9 5" stroke="#10152b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 31.5c4.1-5.5 8.1-8.2 12.2-8.2 4.1 0 6.2 4.4 8.1 4.4 1.8 0 4-4.4 8.1-4.4 1.6 0 3.1.6 4.6 1.8" stroke="#10152b" stroke-width="2.8" stroke-linecap="round"/><path d="M8.5 31.5c3.2 4.2 6.1 6.3 9 6.3" stroke="#10152b" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="brand-word">LIFETIME</span></div>
   <div class="top-actions"><button class="lang" id="langBtn" type="button" aria-label="Switch language">বাংলা</button><div class="menu-wrap"><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg class="menu-icon" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><nav class="menu-pop" id="menuPop"><a href="age-calculator.html" data-i18n="menuAge">🧮 Age Calculator</a><a href="birthday-calculator.html" data-i18n="menuBirthday">🎂 Birthday Calculator</a><a href="days-lived-calculator.html" data-i18n="menuDays">⏳ Days Lived</a><a href="about.html" data-i18n="menuAbout">✨ About LIFETIME</a><a href="#founder" data-i18n="menuFounder">Founder</a><a href="privacy.html" data-i18n="menuPrivacy">Privacy Policy</a><a href="https://www.facebook.com/mohammad.sohel.rana.297995" target="_blank" rel="noopener" data-i18n="menuSupport">Help & Support</a></nav></div></div>
 </header>
@@ -262,5 +275,40 @@ try{const saved=localStorage.getItem("lifetime-language");if(saved==="bn"||saved
 const today=new Date();$("dob").max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");$("year").textContent=today.getFullYear();
 })();
 </script>
+
+<nav class="app-bottom-nav" aria-label="Main navigation">
+  <a href="#top" aria-current="page" data-app-nav="home"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+  <a href="#ageForm" data-app-nav="age"><span class="nav-icon" aria-hidden="true">▦</span><span>Age</span></a>
+  <a href="#birthdayDate" data-app-nav="birthday"><span class="nav-icon" aria-hidden="true">🎂</span><span>Birthday</span></a>
+  <button type="button" data-app-nav="share"><span class="nav-icon" aria-hidden="true">↗</span><span>Share</span></button>
+  <button type="button" data-app-nav="more"><span class="nav-icon" aria-hidden="true">☰</span><span>More</span></button>
+</nav>
+<script>
+(function(){
+ const nav=document.querySelector(".app-bottom-nav");
+ if(!nav)return;
+ nav.querySelector('[data-app-nav="more"]').addEventListener("click",function(){
+   const menu=document.getElementById("menuBtn");
+   if(menu)menu.click();
+ });
+ nav.querySelector('[data-app-nav="share"]').addEventListener("click",function(){
+   const results=document.getElementById("results");
+   const share=document.getElementById("shareBtn");
+   if(results&&results.classList.contains("show")&&share){share.scrollIntoView({behavior:"smooth",block:"center"});share.click();}
+   else{const form=document.getElementById("ageForm");if(form)form.scrollIntoView({behavior:"smooth",block:"center"});}
+ });
+ nav.querySelector('[data-app-nav="birthday"]').addEventListener("click",function(e){
+   const results=document.getElementById("results");
+   if(!results||!results.classList.contains("show")){e.preventDefault();const form=document.getElementById("ageForm");if(form)form.scrollIntoView({behavior:"smooth",block:"center"});}
+ });
+ nav.querySelectorAll('a[data-app-nav]').forEach(function(a){
+   a.addEventListener("click",function(){
+     nav.querySelectorAll('a[data-app-nav]').forEach(x=>x.removeAttribute("aria-current"));
+     a.setAttribute("aria-current","page");
+   });
+ });
+})();
+</script>
+
 </body>
 </html>
