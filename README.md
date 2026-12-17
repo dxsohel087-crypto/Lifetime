@@ -18,21 +18,22 @@ A responsive, free age and life-time calculator built with plain HTML, CSS and J
 Open `index.html` in a modern browser. No build tools or dependencies are required.
 
 ## Deploy with Cloudflare Workers (Git integration)
-This repository is configured as a static-assets Worker using `wrangler.jsonc`.
+This repository uses Wrangler static assets and Worker Previews through `wrangler.jsonc`.
 
-In the Cloudflare Worker Git build settings, use:
+In Cloudflare Workers Builds, use:
 1. Root directory: `/`
 2. Build command: leave empty
 3. Deploy command: `npx wrangler deploy`
-4. Do not use `npx wrangler preview` as the deployment command. It is a preview command and requires preview configuration.
+4. Preview command: `npx wrangler preview`
+5. Keep Preview builds enabled.
 
-Wrangler publishes the repository's static files from the configured assets directory. A successful preview-branch build should create the branch-specific Worker URL; production deployment should only be triggered from the production branch after review.
+The Wrangler config includes `preview_urls: true` and an empty `previews` block because this site does not need separate Preview bindings or variables. The Preview command must remain `npx wrangler preview`; the `previews` block is what allows Wrangler to create branch Previews.
 
 ## Project files
 - `index.html` — complete home page
 - `age-calculator.html`, `birthday-calculator.html`, `days-lived-calculator.html` — calculator pages
 - `about.html`, `privacy.html` — information pages
-- `wrangler.jsonc` — Cloudflare Worker static-assets configuration
+- `wrangler.jsonc` — Cloudflare Worker static-assets and Preview configuration
 
 ## Notes
 - The calculator uses the visitor's device date.
